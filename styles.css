@@ -651,3 +651,9 @@ p, li, dd { text-wrap: pretty; }
 .before-list li { margin: 0 0 6px; padding-left: 4px; }
 .before-list li::marker { color: var(--signal-text); font-family: var(--mono); font-size: .85em; }
 .before-list code { font-family: var(--mono); font-size: .85em; }
+
+/* The email to the client, written from the plan and editable before sending. */
+.email-box { margin: 18px 0 0; padding: 16px 18px 18px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); }
+.email-box > .hint { margin: 0; }
+.email-box textarea { font-size: .9375rem; line-height: 1.55; }
+.email-box .actions { margin-top: 14px; }

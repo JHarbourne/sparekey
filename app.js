@@ -9,6 +9,7 @@ import { stepStatus } from './lib/progress.js';
 import { adviceFor, adviceHtml, domainAdvice } from './lib/advice.js';
 import { BEFORE_INTRO, BEFORE_ITEMS, beforeList } from './lib/checklist.js';
 import { buildHandover } from './lib/docgen.js';
+import { clientEmail } from './lib/email.js';
 import { track, incomingRequest } from './lib/site.js';
 import { mailtoUrl, recipient } from './lib/request.js';
 import { lookup, checkOldAddress } from './lib/lookup.js';
@@ -548,6 +549,34 @@ $('#open-file').addEventListener('change', async (e) => {
   }
   e.target.value = '';
 });
+// ---------- the email to the client, written from the plan ----------
+function emailLink() {
+  $('#email-open').href = mailtoUrl(inv.client.email || '', $('#email-subject').value, $('#email-body').value);
+}
+$('#write-email').addEventListener('click', () => {
+  const box = $('#email-box');
+  const { subject, body } = clientEmail(inv);
+  $('#email-subject').value = subject;
+  $('#email-body').value = body;
+  emailLink();
+  box.hidden = false;
+  $('#write-email').setAttribute('aria-expanded', 'true');
+  $('#email-body').focus();
+  $('#email-body').setSelectionRange(0, 0);
+  track('client_email_written');
+});
+$('#email-subject').addEventListener('input', emailLink);
+$('#email-body').addEventListener('input', emailLink);
+$('#email-copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(`${$('#email-subject').value}\n\n${$('#email-body').value}`);
+    $('#save-status').textContent = 'Email copied. Paste it into a new message and attach the plan.';
+  } catch {
+    $('#email-body').select();
+    $('#save-status').textContent = 'Select the email and copy it with Command+C or Ctrl+C.';
+  }
+});
+
 $('#download-doc').addEventListener('click', async () => {
   const btn = $('#download-doc');
   btn.disabled = true;
