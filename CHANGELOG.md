@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.13 – 2026-12-28
+
+- **The continuity plan is built on named styles.** Every paragraph now uses one of seven styles, Title, Subtitle, Heading 1, Heading 2, Normal, List Paragraph and Table Text, each defined once, with the font set on the styles themselves. Before, there was no Normal style and Heading 1 was defined twice, so Word and Pages filled the gap differently: some text came out in Times and section 4 came out large and bold. Changing a style in Word now changes every paragraph that uses it.
+- **More room at the top.** The title, the line under it and the opening paragraphs have more space between them.
+- **Section 4 has a heading for each part** (How it’s built, Domain registration, Website hosting and so on) instead of a bold first phrase.
+- **The plan says where it came from.** It opens by explaining that it was made with Spare Key, a free app at sparekey.dev that owners and builders can both use, so the website keeps running if anything happens to the person who looks after it, and asks the reader to pass it on.
+
 ## 0.8.12 – 2026-12-28
 
 - **Sign-in codes in plain words.** The question in step 04 now asks “Whose phone gets the sign-in codes?” and explains that this is two-step sign-in, also called MFA or 2FA: the code from a text message or an authenticator app, or a security key. The risk, the continuity plan and the passwords page use the same words and name MFA, so people who know either term recognise it.
