@@ -66,7 +66,7 @@ Each service: name, type, provider, domain, purpose, whose name the account is i
 
 ### 5.4 Step 04 – Access and backups
 Choices rather than open boxes, each scored as a risk, with a link to /passwords for the recommendations:
-- **How the logins are kept:** shared vault the client owns / own password manager with emergency access / master password sealed with executor / written down / own password manager only / browser or Apple Keychain only, plus optional details.
+- **How the logins are kept:** shared vault the client owns / the client keeps their own logins and the builder has their own / own password manager with emergency access / master password sealed with executor / written down / own password manager only / browser or Apple Keychain only, plus optional details.
 - **Where two-step sign-in codes go:** the client too or recovery codes in the vault / only the builder's phone or key / mostly no two-step sign-in.
 - **How backups are kept:** client's own storage / code in a repository / host only / builder's own storage / none, plus details, and **when a backup was last restored**.
 - Whether the public can create accounts on the website, and notes.

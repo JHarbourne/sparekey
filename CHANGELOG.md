@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.9 – 2026-12-28
+
+- **The client keeps their own logins.** “How are the logins kept?” in step 04 has a new choice, second from the top: the client keeps their own logins, and you sign in to each account with your own. It fits a client whose accounts are already in their name, where the better answer is a second login for you on each account rather than a shared password. It raises no risk; the second-admin question on each service still checks you really can get in. The continuity plan tells the client to keep their logins in a password manager and print its recovery kit, instead of asking them to set up a shared vault. The passwords page lists it with the options, and the file format accepts `client-own`.
+
 ## 0.8.8 – 2026-10-06
 
 - “Before you start” is now a panel that opens and closes with its arrow, headed with how many things there are, and the list is numbered. It opens on an empty plan, including after New plan or Clear everything, and starts closed once a plan has something in it. The “Got it, hide this” and guide buttons are gone.
