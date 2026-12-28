@@ -173,3 +173,15 @@ test('a risk links to the question that answers it', async ({ page }) => {
   await page.locator('#risks li').filter({ hasText: 'No emergency contact' }).getByRole('link', { name: 'Go to the question in People' }).click();
   await expect(page.locator('[data-bind="emergency.name"]')).toBeFocused();
 });
+
+test('a free service switches off cost, renewal and auto-renew', async ({ page }) => {
+  await fillExample(page);
+  await step(page, 'Services');
+  const svc = page.locator('details.service').first();
+  await svc.locator('summary').click();
+  await svc.getByLabel('Who pays?').selectOption('free');
+  await expect(svc.getByLabel('Cost')).toBeDisabled();
+  await expect(svc.getByLabel('Auto-renew on?')).toHaveValue('na');
+  await expect(svc).toContainText('nothing to pay or renew');
+  await expect(svc.getByLabel('Who pays?')).toBeFocused();
+});

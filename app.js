@@ -1,4 +1,4 @@
-import { emptyInventory, newService, servicesFromLookup, mergeServices, validateInventory, newOldDomain, KINDS, WHO, YESNO, DOMAIN_STATUS, DOMAIN_ORIGIN, PUBLIC_ACCOUNTS,
+import { emptyInventory, newService, servicesFromLookup, mergeServices, validateInventory, newOldDomain, KINDS, WHO, YESNO, PAID_BY, AUTO_RENEW, DOMAIN_STATUS, DOMAIN_ORIGIN, PUBLIC_ACCOUNTS,
   REPO_ACCESS, PASSWORD_METHODS, TWO_FACTOR, BACKUP_METHODS, BACKUP_TESTED,
   BACKUP_WHERE, BACKUP_FREQUENCY, BACKUP_KEEP, SITE_TYPES, guessSiteType, emailProblem, phoneProblem } from './lib/model.js';
 import { readSiteHealth, servicesFromWordPress, wordpressStack } from './lib/wordpress.js';
@@ -174,6 +174,13 @@ document.addEventListener('input', (e) => {
     const s = inv.services.find((x) => x.id === el.dataset.sid);
     if (!s) return;
     s[el.dataset.field] = el.value;
+    if (el.dataset.field === 'paidBy') {
+      // Free: nothing to pay or renew. Redraw so those boxes switch off or on.
+      if (el.value === 'free') Object.assign(s, { cost: '', renews: '', autoRenew: 'na' });
+      else if (s.autoRenew === 'na') s.autoRenew = 'unknown';
+      renderServices(s.id);
+      document.getElementById(el.id)?.focus();
+    }
     updateSummary(s);
   } else return;
   saveDraft();
@@ -362,8 +369,11 @@ function renderServices(openId) {
     return;
   }
   box.innerHTML = inv.services.map((s) => {
-    const inp = (key, type = 'text') => (id) => `<input id="${id}" type="${type}" data-sid="${s.id}" data-field="${key}" value="${esc(s[key])}">`;
-    const sel = (key, map) => (id) => `<select id="${id}" data-sid="${s.id}" data-field="${key}">${options(map, s[key])}</select>`;
+    // A free service has nothing to pay or renew, so those boxes are switched off.
+    const free = s.paidBy === 'free';
+    const off = (key) => (free && ['cost', 'renews', 'autoRenew'].includes(key) ? ' disabled aria-describedby="free-' + s.id + '"' : '');
+    const inp = (key, type = 'text') => (id) => `<input id="${id}" type="${type}" data-sid="${s.id}" data-field="${key}" value="${esc(s[key])}"${off(key)}>`;
+    const sel = (key, map) => (id) => `<select id="${id}" data-sid="${s.id}" data-field="${key}"${off(key)}>${options(map, s[key])}</select>`;
     const area = (key) => (id) => `<textarea id="${id}" rows="2" data-sid="${s.id}" data-field="${key}">${esc(s[key])}</textarea>`;
     return `<details class="service" id="svc-${s.id}"${s.id === openId ? ' open' : ''}>
       <summary id="sum-${s.id}">${summaryHtml(s)}</summary>
@@ -375,10 +385,11 @@ function renderServices(openId) {
         ${field(s, 'purpose', 'What it does, in plain words', area('purpose'), 'wide')}
         ${field(s, 'accountOwner', 'Whose name is the account in?', sel('accountOwner', WHO))}
         ${field(s, 'secondAdmin', 'Can a second person manage it?', sel('secondAdmin', YESNO))}
-        ${field(s, 'paidBy', 'Who pays?', sel('paidBy', WHO))}
+        ${field(s, 'paidBy', 'Who pays?', sel('paidBy', PAID_BY))}
         ${field(s, 'cost', 'Cost', inp('cost'))}
         ${field(s, 'renews', s.kind === 'api' ? 'Expires on' : 'Renews or expires on', inp('renews', 'date'))}
-        ${field(s, 'autoRenew', 'Auto-renew on?', sel('autoRenew', YESNO))}
+        ${field(s, 'autoRenew', 'Auto-renew on?', sel('autoRenew', AUTO_RENEW))}
+        ${free ? `<p class="wide hint" id="free-${s.id}">It’s free, so there’s nothing to pay or renew.</p>` : ''}
         ${field(s, 'notes', 'Notes for the client or a helper', area('notes'), 'wide')}
         <p class="wide"><button type="button" class="link" data-remove-service="${s.id}">Remove this service<span class="vh">: ${esc(s.name)}</span></button></p>
       </div>
