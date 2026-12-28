@@ -292,8 +292,8 @@
         <span class="hint">For example the vault’s name, or who holds the sealed envelope. Never the passwords themselves.</span>
         <textarea data-bind="passwordsLocation" rows="2"></textarea>
       </label>
-      <label class="block">Where do two-step sign-in codes go?
-        <span class="hint">The text messages, app codes or security key you need as well as a password.</span>
+      <label class="block">Whose phone gets the sign-in codes?
+        <span class="hint">Also called two-step sign-in, MFA or 2FA: the extra code from a text message or an authenticator app, or a security key, that you need as well as the password. If the codes only reach one person’s phone, no one else can get in, even with the password.</span>
         <select data-bind="twoFactor" id="two-factor"></select>
       </label>
       <div class="advice" data-advice-for="twoFactor" role="status" hidden></div>

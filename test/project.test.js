@@ -90,3 +90,9 @@ test('risks answered by a question link to it', () => {
   assert.deepEqual(r.find((x) => x.title === 'Where the code lives is not recorded').at, { sel: '#repo-access', step: 'Services' });
   assert.equal(r.find((x) => x.title === 'No emergency contact').at.step, 'People');
 });
+
+test('each person having their own sign-in codes raises no codes risk', () => {
+  const inv = emptyInventory();
+  inv.twoFactor = 'own-codes';
+  assert.ok(!assessRisks(inv, new Date('2026-12-28')).some((r) => /sign-in|codes/i.test(r.title)));
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.12 – 2026-12-28
+
+- **Sign-in codes in plain words.** The question in step 04 now asks “Whose phone gets the sign-in codes?” and explains that this is two-step sign-in, also called MFA or 2FA: the code from a text message or an authenticator app, or a security key. The risk, the continuity plan and the passwords page use the same words and name MFA, so people who know either term recognise it.
+- **Each person their own codes.** A new choice, “We each have our own login, and the codes go to our own phones”, fits a client whose accounts are in their own name with you added as a second person. It raises no risk. The file format accepts `own-codes`.
+
 ## 0.8.11 – 2026-12-28
 
 - **Risks link to their question.** A risk answered by a question, such as where the code lives, how the logins are kept, where sign-in codes go, backups, public sign-up or the emergency contact, now ends with “Go to the question in Services” (or Access, or People), which opens that step and puts you in the right box. Risks about a service still link to the service.
