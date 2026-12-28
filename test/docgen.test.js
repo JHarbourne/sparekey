@@ -31,3 +31,18 @@ test('builds a valid Word document for the Tollesbury example', async () => {
   assert.ok(buf.length > 5000);
   writeFileSync(join(tmpdir(), 'sparekey-example-handover.docx'), buf);
 });
+
+test('the plan uses named styles and says it was made with Spare Key', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const inv = emptyInventory();
+  inv.client.name = 'Simon'; inv.builder.name = 'Jonathan';
+  const file = join(tmpdir(), 'sparekey-styles.docx');
+  writeFileSync(file, await buildHandover(inv, [], docx, true));
+  const styles = execFileSync('unzip', ['-p', file, 'word/styles.xml']).toString();
+  for (const id of ['Normal', 'Title', 'Subtitle', 'Heading1', 'Heading2', 'ListParagraph', 'TableText']) {
+    assert.equal((styles.match(new RegExp(`w:styleId="${id}"`, 'g')) || []).length, 1, `${id} defined once`);
+  }
+  const body = execFileSync('unzip', ['-p', file, 'word/document.xml']).toString();
+  assert.match(body, /Spare Key/);
+  assert.match(body, /sparekey\.dev/);
+});
