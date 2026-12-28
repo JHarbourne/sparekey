@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.10 – 2026-12-28
+
+- **The client keeps a copy of the code.** “Who can reach the code?” in step 03 has a new choice: the client keeps a copy in their own storage, such as Google Drive. It suits a small site that rarely changes, where a GitHub account would be more than the client needs. It is marked to check rather than serious, with a reminder to replace the copy after each change that matters, and to move the repository into the client’s own GitHub account if the site changes often. The file format accepts `client-copy`.
+
 ## 0.8.9 – 2026-12-28
 
 - **The client keeps their own logins.** “How are the logins kept?” in step 04 has a new choice, second from the top: the client keeps their own logins, and you sign in to each account with your own. It fits a client whose accounts are already in their name, where the better answer is a second login for you on each account rather than a shared password. It raises no risk; the second-admin question on each service still checks you really can get in. The continuity plan tells the client to keep their logins in a password manager and print its recovery kit, instead of asking them to set up a shared vault. The passwords page lists it with the options, and the file format accepts `client-own`.
