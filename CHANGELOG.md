@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.16 – 2026-12-28
+
+- **Headed “Spare Key”.** The continuity plan’s title is now “Spare Key”, with “Website continuity plan for …” and the date beneath it, and the email to the client has the subject “Spare Key: website continuity plan for …”. Both describe the plan as the spare key to the website, for if the builder is run over by a bus or for any other reason can no longer look after it, so it doesn’t read as the builder stepping back.
+- **Who’s who.** The plan now says up front who “the client” and “the builder” are, by name, since the rest of the plan uses those words.
+- **Domain names.** The short version now warns that a lapsed domain could be bought and used for inappropriate content associated with the client’s name.
+- Both the plan and the email say Spare Key was developed by Jonathan Harbourne.
+
 ## 0.8.15 – 2026-12-28
 
 - **Write an email to the client.** Step 06 has a new button that writes the email to send with the plan, from what’s in it: what the plan is, why it matters, a numbered list of only the steps that apply to this client (move accounts into their name, take over payments, add you as a second person, turn on auto-renew, the password vault or their own logins, the sign-in codes, the code), any notes you wrote on a service, and that the plan was made with Spare Key, free at sparekey.dev, with a request to pass it on. It opens in a box to edit, then “Open in my email app” starts a message to the client’s address, or “Copy the email” copies it. Nothing is sent from Spare Key.

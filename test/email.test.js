@@ -20,7 +20,8 @@ function simon() {
 
 test('the client email names the app, the reason and only the steps that apply', () => {
   const { subject, body } = clientEmail(simon());
-  assert.match(subject, /simon-edge\.com/);
+  assert.match(subject, /^Spare Key: website continuity plan for simon-edge\.com$/);
+  assert.match(body, /run over by a bus/);
   assert.match(body, /^Hi Simon,/);
   assert.match(body, /Spare Key \(sparekey\.dev\)/);
   assert.match(body, /Everything is already in your own name/);
