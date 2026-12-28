@@ -66,3 +66,12 @@ test('the calendar holds each date once, with reminders', () => {
   assert.equal((ics.match(/TRIGGER:-P30D/g) || []).length, 3);
   assert.ok(ics.split('\r\n').every((l) => new TextEncoder().encode(l).length <= 75), 'lines folded');
 });
+
+test('a client who keeps their own logins raises no logins risk', async () => {
+  const { emptyInventory } = await import('../lib/model.js');
+  const { assessRisks } = await import('../lib/risks.js');
+  const inv = emptyInventory();
+  inv.passwordsMethod = 'client-own';
+  const titles = assessRisks(inv, new Date('2026-12-28')).map((r) => r.title);
+  assert.ok(!titles.some((t) => /logins/i.test(t)));
+});
