@@ -75,3 +75,10 @@ test('a client who keeps their own logins raises no logins risk', async () => {
   const titles = assessRisks(inv, new Date('2026-12-28')).map((r) => r.title);
   assert.ok(!titles.some((t) => /logins/i.test(t)));
 });
+
+test('a client-held copy of the code is a reminder, not a serious risk', () => {
+  const inv = emptyInventory();
+  inv.project = { type: 'code', stack: ['Astro'], hosting: '', repo: '', repoAccess: 'client-copy', wordpress: null };
+  const code = assessRisks(inv, new Date('2026-12-28')).filter((r) => /the code/i.test(r.title));
+  assert.deepEqual(code.map((r) => r.level), ['low']);
+});
