@@ -338,10 +338,20 @@
       <div class="actions">
         <button type="button" id="download-doc" class="btn primary">Download the plan (.docx)</button>
         <button type="button" id="save-file" class="btn">Save inventory (.json)</button>
+        <button type="button" id="write-email" class="btn" aria-expanded="false" aria-controls="email-box">Write an email to the client</button>
         <button type="button" id="calendar" class="btn">Add the dates to a calendar (.ics)</button>
         <label class="btn" for="open-file">Open a saved plan (.json)</label>
         <input type="file" id="open-file" accept=".json,application/json" class="vh">
         <button type="button" id="clear" class="btn danger">Delete this plan</button>
+      </div>
+      <div id="email-box" class="email-box" hidden>
+        <p class="hint">Written from this plan: what it is, why it matters, and only the steps that apply to this client. Change anything you like, attach the plan you downloaded, then send it.</p>
+        <label class="block">Subject <input id="email-subject" autocomplete="off"></label>
+        <label class="block">Email <textarea id="email-body" rows="18"></textarea></label>
+        <div class="actions">
+          <a id="email-open" class="btn primary" href="#">Open in my email app</a>
+          <button type="button" id="email-copy" class="btn">Copy the email</button>
+        </div>
       </div>
       <p id="reply-row" class="reply" hidden><a id="reply-link" class="btn primary" href="#">Email the plan to the owner</a><span class="hint">Your email app opens with a message ready. Attach the document you downloaded.</span></p>
       <p id="save-status" class="status" role="status" aria-live="polite"></p>

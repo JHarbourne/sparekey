@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.15 – 2026-12-28
+
+- **Write an email to the client.** Step 06 has a new button that writes the email to send with the plan, from what’s in it: what the plan is, why it matters, a numbered list of only the steps that apply to this client (move accounts into their name, take over payments, add you as a second person, turn on auto-renew, the password vault or their own logins, the sign-in codes, the code), any notes you wrote on a service, and that the plan was made with Spare Key, free at sparekey.dev, with a request to pass it on. It opens in a box to edit, then “Open in my email app” starts a message to the client’s address, or “Copy the email” copies it. Nothing is sent from Spare Key.
+
 ## 0.8.14 – 2026-12-28
 
 - **Free services.** “Who pays?” on each service has a new choice, “No one, it’s free”. Choosing it switches off Cost, the renewal date and auto-renew, says why, and stops Spare Key asking about payment and renewal for that service. In the continuity plan, the payments table shows it as free with nothing to pay, and reminds the client to keep the account in their own name.

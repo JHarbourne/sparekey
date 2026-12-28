@@ -185,3 +185,14 @@ test('a free service switches off cost, renewal and auto-renew', async ({ page }
   await expect(svc).toContainText('nothing to pay or renew');
   await expect(svc.getByLabel('Who pays?')).toBeFocused();
 });
+
+test('write an email to the client from the plan', async ({ page }) => {
+  await fillExample(page);
+  await step(page, 'Hand over');
+  await page.getByRole('button', { name: 'Write an email to the client' }).click();
+  await expect(page.locator('#email-body')).toBeFocused();
+  await expect(page.locator('#email-body')).toHaveValue(/Spare Key \(sparekey\.dev\)/);
+  await expect(page.locator('#email-open')).toHaveAttribute('href', /^mailto:/);
+  await page.locator('#email-subject').fill('Changed');
+  await expect(page.locator('#email-open')).toHaveAttribute('href', /subject=Changed/);
+});
