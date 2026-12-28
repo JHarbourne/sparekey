@@ -96,3 +96,9 @@ test('each person having their own sign-in codes raises no codes risk', () => {
   inv.twoFactor = 'own-codes';
   assert.ok(!assessRisks(inv, new Date('2026-12-28')).some((r) => /sign-in|codes/i.test(r.title)));
 });
+
+test('a free service raises no payment or renewal risk', () => {
+  const inv = emptyInventory();
+  inv.services = [{ id: 'gsc', kind: 'other', name: 'Google Search Console', provider: 'Google', domain: 'x.org', accountOwner: 'client', secondAdmin: 'yes', paidBy: 'free', autoRenew: 'na', renews: '2027-01-05' }];
+  assert.deepEqual(assessRisks(inv, new Date('2026-12-28')).filter((r) => r.serviceId === 'gsc'), []);
+});

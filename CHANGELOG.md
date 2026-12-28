@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.14 – 2026-12-28
+
+- **Free services.** “Who pays?” on each service has a new choice, “No one, it’s free”. Choosing it switches off Cost, the renewal date and auto-renew, says why, and stops Spare Key asking about payment and renewal for that service. In the continuity plan, the payments table shows it as free with nothing to pay, and reminds the client to keep the account in their own name.
+- **Auto-renew for things that don’t renew.** “Auto-renew on?” has a new choice, “Doesn’t renew (free or one-off)”. A domain registration is still flagged if auto-renew isn’t on, because a lapsed domain takes everything with it.
+- **“Open a saved plan (.json)”** replaces “Open inventory” in step 06, so it’s clear the button reopens a plan you saved earlier.
+- The file format accepts `free` for who pays and `na` for auto-renew.
+
 ## 0.8.13 – 2026-12-28
 
 - **The continuity plan is built on named styles.** Every paragraph now uses one of seven styles, Title, Subtitle, Heading 1, Heading 2, Normal, List Paragraph and Table Text, each defined once, with the font set on the styles themselves. Before, there was no Normal style and Heading 1 was defined twice, so Word and Pages filled the gap differently: some text came out in Times and section 4 came out large and bold. Changing a style in Word now changes every paragraph that uses it.
