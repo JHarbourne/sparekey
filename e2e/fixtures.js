@@ -1,9 +1,11 @@
+// Dates are relative to today, keeping the gaps the tests were written with, so they never go stale.
+const inDays = (n) => new Date(Date.now() + n * 86400000).toISOString();
 export const LOOKUP = {
-  domain: 'village-arts-trail.org', checkedAt: '2026-09-27T12:00:00Z',
-  registration: { registrar: 'GoDaddy.com, LLC', expires: '2026-11-10T00:00:00Z' },
+  domain: 'village-arts-trail.org', checkedAt: inDays(0),
+  registration: { registrar: 'GoDaddy.com, LLC', expires: inDays(44) },
   dnsHost: 'GoDaddy', webHost: 'Vercel', emailHost: 'Own mail server on Amazon Web Services (a server someone manages)',
   senders: ['Amazon SES', 'Brevo'], spf: 'v=spf1 include:amazonses.com ~all', dmarc: null,
-  certificate: { issuer: "Let's Encrypt", validTo: '2026-12-01T00:00:00Z', matchesName: true }, raw: {}, errors: [],
+  certificate: { issuer: "Let's Encrypt", validTo: inDays(65), matchesName: true }, raw: {}, errors: [],
 };
 
 // Most tests replace the lookup module with a stub that returns LOOKUP.
