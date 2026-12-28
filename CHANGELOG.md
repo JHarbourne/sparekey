@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.11 – 2026-12-28
+
+- **Risks link to their question.** A risk answered by a question, such as where the code lives, how the logins are kept, where sign-in codes go, backups, public sign-up or the emergency contact, now ends with “Go to the question in Services” (or Access, or People), which opens that step and puts you in the right box. Risks about a service still link to the service.
+- **Two ways to fix code only you can reach.** The advice now starts with a choice: for a small site that rarely changes, put a copy of the code in the client’s own Google Drive or Dropbox; for a site that changes often, transfer the repository to the client’s own GitHub account and have them add you back. It says which answer to choose afterwards, and that Cloudflare and Vercel need reconnecting after a transfer.
+
 ## 0.8.10 – 2026-12-28
 
 - **The client keeps a copy of the code.** “Who can reach the code?” in step 03 has a new choice: the client keeps a copy in their own storage, such as Google Drive. It suits a small site that rarely changes, where a GitHub account would be more than the client needs. It is marked to check rather than serious, with a reminder to replace the copy after each change that matters, and to move the repository into the client’s own GitHub account if the site changes often. The file format accepts `client-copy`.

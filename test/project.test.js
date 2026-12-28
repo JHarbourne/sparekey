@@ -82,3 +82,11 @@ test('a client-held copy of the code is a reminder, not a serious risk', () => {
   const code = assessRisks(inv, new Date('2026-12-28')).filter((r) => /the code/i.test(r.title));
   assert.deepEqual(code.map((r) => r.level), ['low']);
 });
+
+test('risks answered by a question link to it', () => {
+  const inv = emptyInventory();
+  inv.project = { type: 'code', stack: ['Astro'], hosting: '', repo: '', repoAccess: 'unknown', wordpress: null };
+  const r = assessRisks(inv, new Date('2026-12-28'));
+  assert.deepEqual(r.find((x) => x.title === 'Where the code lives is not recorded').at, { sel: '#repo-access', step: 'Services' });
+  assert.equal(r.find((x) => x.title === 'No emergency contact').at.step, 'People');
+});

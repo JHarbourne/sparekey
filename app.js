@@ -416,7 +416,7 @@ function renderRisks() {
       : '<span class="all-clear">Nothing would break without you. Every lock has a spare key.</span>';
   const tag = { high: 'Serious', medium: 'Fix soon', low: 'Check' };
   $('#risks').innerHTML = grouped.map((r) => `<li class="${r.level}"><span class="tag">${tag[r.level]}</span>
-    <strong>${esc(r.title)}</strong><p>${esc(r.detail)}${r.serviceId ? ` <a href="#svc-${r.serviceId}" data-open="${r.serviceId}">Go to service</a>` : ''}</p></li>`).join('');
+    <strong>${esc(r.title)}</strong><p>${esc(r.detail)}${r.serviceId ? ` <a href="#svc-${r.serviceId}" data-open="${r.serviceId}">Go to service</a>` : r.at ? ` <a href="#" data-goto="${esc(r.at.sel)}">Go to the question in ${esc(r.at.step)}</a>` : ''}</p></li>`).join('');
 
   const st = stepStatus(inv, list);
   document.querySelectorAll('.dot[data-step]').forEach((d) => { if (st[d.dataset.step]) d.dataset.state = st[d.dataset.step]; });
@@ -437,6 +437,13 @@ function celebrate() {
   track('all_clear');
 }
 $('#risks').addEventListener('click', (e) => {
+  const g = e.target.closest('[data-goto]');
+  if (g) {
+    e.preventDefault();
+    const el = document.querySelector(g.dataset.goto);
+    if (el) { showStep(stepOf(el), { focus: false }); el.focus(); }
+    return;
+  }
   const a = e.target.closest('[data-open]');
   if (!a) return;
   e.preventDefault();

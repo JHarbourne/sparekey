@@ -166,3 +166,10 @@ test('choose how logins are kept, and download the dates as a calendar', async (
   expect(file.suggestedFilename()).toBe('village-arts-trail-dates.ics');
   await expect(page.locator('#save-status')).toContainText('saved as a calendar file');
 });
+
+test('a risk links to the question that answers it', async ({ page }) => {
+  await fillExample(page);
+  await step(page, 'Risks');
+  await page.locator('#risks li').filter({ hasText: 'No emergency contact' }).getByRole('link', { name: 'Go to the question in People' }).click();
+  await expect(page.locator('[data-bind="emergency.name"]')).toBeFocused();
+});
